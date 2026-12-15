@@ -1,0 +1,26 @@
+{
+  "network": "testnet",
+  "createdAt": "2026-12-15T02:59:33.490Z",
+  "note": "Controlled demo assets created by tools/setup-testnet.mjs (friendbot-funded, zero cost). Re-run the script to regenerate fresh ones.",
+  "assets": [
+    {
+      "code": "SAFE",
+      "issuer": "GCRHIQEDCVJPVH22BT5QRU4F4AWKUPRTRDKADHSKP6AMNRGQ2K3F46IS",
+      "note": "immutable, no issuer powers"
+    },
+    {
+      "code": "FROZ",
+      "issuer": "GAQBX6XGL7ARTNMXK2XXMTVWTC6POMMJZYSZDJBCS2RWJCV4F7LH7NUB",
+      "note": "approval gate + freeze power"
+    },
+    {
+      "code": "CLAW",
+      "issuer": "GCEATK4VL7BQXTPTK4FIYC3PVKUKGNA5VMGAB4NZP754COQC5PIQN335",
+      "note": "freeze + clawback power"
+    }
+  ],
+  "holders": {
+    "distributor": "GAO5IHICMVAYQBK36SH67E24JID62GLV77KJQJ4TVZEAF2WU6MS4YTGH",
+    "holder2": "GD5ZR36IQ4C35ZEGMUDJ6Q2TVRV4EUV6V4TP57HTEDGB2TSU5V52R73X"
+  }
+}

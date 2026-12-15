@@ -1,0 +1,4 @@
+.env
+.env.local
+data/last-watch.json
+node_modules/

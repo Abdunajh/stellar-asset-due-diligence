@@ -1,0 +1,90 @@
+{
+  "code": "FROZ",
+  "issuer": "GAQBX6XGL7ARTNMXK2XXMTVWTC6POMMJZYSZDJBCS2RWJCV4F7LH7NUB",
+  "network": "testnet",
+  "generatedAt": "2026-12-15T03:02:53.373Z",
+  "sources": {
+    "asset": "https://horizon-testnet.stellar.org/assets?asset_code=FROZ&asset_issuer=GAQBX6XGL7ARTNMXK2XXMTVWTC6POMMJZYSZDJBCS2RWJCV4F7LH7NUB",
+    "issuerAccount": "https://horizon-testnet.stellar.org/accounts/GAQBX6XGL7ARTNMXK2XXMTVWTC6POMMJZYSZDJBCS2RWJCV4F7LH7NUB",
+    "orderBook": "https://horizon-testnet.stellar.org/order_book",
+    "toml": null
+  },
+  "flags": {
+    "auth_required": true,
+    "auth_revocable": true,
+    "auth_immutable": false,
+    "auth_clawback_enabled": false
+  },
+  "score": 80,
+  "verdict": "Severe",
+  "factors": [
+    {
+      "id": "freeze",
+      "label": "Freeze power (auth_revocable)",
+      "points": 20,
+      "max": 20,
+      "evidence": "auth_revocable=true — the issuer can freeze holder balances"
+    },
+    {
+      "id": "clawback",
+      "label": "Clawback power (auth_clawback_enabled)",
+      "points": 0,
+      "max": 20,
+      "evidence": "auth_clawback_enabled=false — the issuer cannot claw tokens back"
+    },
+    {
+      "id": "gate",
+      "label": "Approval gate (auth_required)",
+      "points": 10,
+      "max": 10,
+      "evidence": "auth_required=true — you need issuer approval before you can hold this asset"
+    },
+    {
+      "id": "permanence",
+      "label": "Flag permanence (auth_immutable / issuer control)",
+      "points": 10,
+      "max": 10,
+      "evidence": "auth_immutable=false and the issuer key is live — flags can be tightened later"
+    },
+    {
+      "id": "holders",
+      "label": "Holder base (authorized trustlines)",
+      "points": 10,
+      "max": 10,
+      "evidence": "2 authorized trustline(s)"
+    },
+    {
+      "id": "concentration",
+      "label": "Supply concentration",
+      "points": 10,
+      "max": 10,
+      "evidence": "top holder holds 90.0% of 1,000 issued (all 2 holders checked)"
+    },
+    {
+      "id": "liquidity",
+      "label": "Liquidity vs XLM (order book + trades)",
+      "points": 10,
+      "max": 10,
+      "evidence": "no XLM order book and no recent trades — you may not be able to exit"
+    },
+    {
+      "id": "transparency",
+      "label": "Identity transparency (home domain / stellar.toml)",
+      "points": 10,
+      "max": 10,
+      "evidence": "issuer has no home domain — no published identity to check"
+    }
+  ],
+  "summary": "The issuer can still freeze your balance, refuse you a trustline.",
+  "control": {
+    "signers": 1,
+    "activeSigners": 1,
+    "totalWeight": 1,
+    "medThreshold": 0,
+    "masterWeight": 1,
+    "locked": false,
+    "multisig": false
+  },
+  "holderCount": 2,
+  "totalSupply": 1000
+}

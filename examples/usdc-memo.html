@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>USDC — Stellar asset due diligence</title>
+<style>
+  body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#1f2328;background:#fff}
+  .score{font-size:56px;font-weight:800;color:#9a6700}
+  .verdict{font-size:20px;font-weight:700;color:#9a6700}
+  table{border-collapse:collapse;width:100%;margin-top:20px}
+  td,th{border:1px solid #d0d7de;padding:8px 10px;text-align:left;vertical-align:top;font-size:14px}
+  .pts{white-space:nowrap;font-weight:700;text-align:right}
+  code{word-break:break-all}
+  .summary{background:#f6f8fa;border-left:4px solid #9a6700;padding:12px 16px}
+</style></head><body>
+<h1>USDC <small>(mainnet)</small></h1>
+<div class="score">28<small>/100</small></div>
+<div class="verdict">Moderate risk</div>
+<p>Issuer: <code>GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN</code></p>
+<p class="summary">The issuer can still freeze your balance.</p>
+<table><tr><th>Factor</th><th>Points</th><th>Evidence (raw Horizon values)</th></tr>
+      <tr><td>Freeze power (auth_revocable)</td><td class="pts">20/20</td><td>auth_revocable=true — the issuer can freeze holder balances (multisig: 2-of-4 active signers must agree)</td></tr>
+      <tr><td>Clawback power (auth_clawback_enabled)</td><td class="pts">0/20</td><td>auth_clawback_enabled=false — the issuer cannot claw tokens back</td></tr>
+      <tr><td>Approval gate (auth_required)</td><td class="pts">0/10</td><td>auth_required=false — anyone can open a trustline and hold it</td></tr>
+      <tr><td>Flag permanence (auth_immutable / issuer control)</td><td class="pts">6/10</td><td>auth_immutable=false, master key weight 0 but 4 active signers (threshold 2) can still change the flags</td></tr>
+      <tr><td>Holder base (authorized trustlines)</td><td class="pts">0/10</td><td>2,648,522 authorized trustline(s)</td></tr>
+      <tr><td>Supply concentration</td><td class="pts">2/10</td><td>Horizon cannot rank holders by balance; sampled 200 of 2,648,522 holders covering 0.00% of supply — concentration not fully measurable, scored conservatively</td></tr>
+      <tr><td>Liquidity vs XLM (order book + trades)</td><td class="pts">0/10</td><td>two-sided XLM book, 2,507,996.794 bid / 165,774.589 ask units in top 200 levels, last trade 2026-12-15</td></tr>
+      <tr><td>Identity transparency (home domain / stellar.toml)</td><td class="pts">0/10</td><td>stellar.toml at https://circle.com/.well-known/stellar.toml lists this asset code + issuer</td></tr>
+</table>
+<p>Source: <a href="https://horizon.stellar.org/assets?asset_code=USDC&amp;asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN">https://horizon.stellar.org/assets?asset_code=USDC&amp;asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN</a> · Generated 2026-12-15T03:02:32.454Z</p>
+</body></html>

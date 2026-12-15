@@ -1,0 +1,90 @@
+{
+  "code": "SAFE",
+  "issuer": "GCRHIQEDCVJPVH22BT5QRU4F4AWKUPRTRDKADHSKP6AMNRGQ2K3F46IS",
+  "network": "testnet",
+  "generatedAt": "2026-12-15T03:02:44.404Z",
+  "sources": {
+    "asset": "https://horizon-testnet.stellar.org/assets?asset_code=SAFE&asset_issuer=GCRHIQEDCVJPVH22BT5QRU4F4AWKUPRTRDKADHSKP6AMNRGQ2K3F46IS",
+    "issuerAccount": "https://horizon-testnet.stellar.org/accounts/GCRHIQEDCVJPVH22BT5QRU4F4AWKUPRTRDKADHSKP6AMNRGQ2K3F46IS",
+    "orderBook": "https://horizon-testnet.stellar.org/order_book",
+    "toml": null
+  },
+  "flags": {
+    "auth_required": false,
+    "auth_revocable": false,
+    "auth_immutable": true,
+    "auth_clawback_enabled": false
+  },
+  "score": 31,
+  "verdict": "Moderate",
+  "factors": [
+    {
+      "id": "freeze",
+      "label": "Freeze power (auth_revocable)",
+      "points": 0,
+      "max": 20,
+      "evidence": "auth_revocable=false — the issuer cannot freeze your balance"
+    },
+    {
+      "id": "clawback",
+      "label": "Clawback power (auth_clawback_enabled)",
+      "points": 0,
+      "max": 20,
+      "evidence": "auth_clawback_enabled=false — the issuer cannot claw tokens back"
+    },
+    {
+      "id": "gate",
+      "label": "Approval gate (auth_required)",
+      "points": 0,
+      "max": 10,
+      "evidence": "auth_required=false — anyone can open a trustline and hold it"
+    },
+    {
+      "id": "permanence",
+      "label": "Flag permanence (auth_immutable / issuer control)",
+      "points": 0,
+      "max": 10,
+      "evidence": "auth_immutable=true — issuer flags are locked forever, the rules cannot change"
+    },
+    {
+      "id": "holders",
+      "label": "Holder base (authorized trustlines)",
+      "points": 10,
+      "max": 10,
+      "evidence": "2 authorized trustline(s)"
+    },
+    {
+      "id": "concentration",
+      "label": "Supply concentration",
+      "points": 6,
+      "max": 10,
+      "evidence": "top holder holds 60.0% of 1,000 issued (all 2 holders checked)"
+    },
+    {
+      "id": "liquidity",
+      "label": "Liquidity vs XLM (order book + trades)",
+      "points": 5,
+      "max": 10,
+      "evidence": "two-sided book (45 bid / 100 ask units) but last trade unknown"
+    },
+    {
+      "id": "transparency",
+      "label": "Identity transparency (home domain / stellar.toml)",
+      "points": 10,
+      "max": 10,
+      "evidence": "issuer has no home domain — no published identity to check"
+    }
+  ],
+  "summary": "The issuer cannot freeze, claw back, or gate this asset, and that is locked in.",
+  "control": {
+    "signers": 1,
+    "activeSigners": 1,
+    "totalWeight": 1,
+    "medThreshold": 0,
+    "masterWeight": 1,
+    "locked": false,
+    "multisig": false
+  },
+  "holderCount": 2,
+  "totalSupply": 1000
+}

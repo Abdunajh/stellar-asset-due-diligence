@@ -1,0 +1,90 @@
+{
+  "code": "USDC",
+  "issuer": "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+  "network": "mainnet",
+  "generatedAt": "2026-12-15T03:02:35.073Z",
+  "sources": {
+    "asset": "https://horizon.stellar.org/assets?asset_code=USDC&asset_issuer=GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+    "issuerAccount": "https://horizon.stellar.org/accounts/GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+    "orderBook": "https://horizon.stellar.org/order_book",
+    "toml": "https://circle.com/.well-known/stellar.toml"
+  },
+  "flags": {
+    "auth_required": false,
+    "auth_revocable": true,
+    "auth_immutable": false,
+    "auth_clawback_enabled": false
+  },
+  "score": 28,
+  "verdict": "Moderate",
+  "factors": [
+    {
+      "id": "freeze",
+      "label": "Freeze power (auth_revocable)",
+      "points": 20,
+      "max": 20,
+      "evidence": "auth_revocable=true — the issuer can freeze holder balances (multisig: 2-of-4 active signers must agree)"
+    },
+    {
+      "id": "clawback",
+      "label": "Clawback power (auth_clawback_enabled)",
+      "points": 0,
+      "max": 20,
+      "evidence": "auth_clawback_enabled=false — the issuer cannot claw tokens back"
+    },
+    {
+      "id": "gate",
+      "label": "Approval gate (auth_required)",
+      "points": 0,
+      "max": 10,
+      "evidence": "auth_required=false — anyone can open a trustline and hold it"
+    },
+    {
+      "id": "permanence",
+      "label": "Flag permanence (auth_immutable / issuer control)",
+      "points": 6,
+      "max": 10,
+      "evidence": "auth_immutable=false, master key weight 0 but 4 active signers (threshold 2) can still change the flags"
+    },
+    {
+      "id": "holders",
+      "label": "Holder base (authorized trustlines)",
+      "points": 0,
+      "max": 10,
+      "evidence": "2,648,522 authorized trustline(s)"
+    },
+    {
+      "id": "concentration",
+      "label": "Supply concentration",
+      "points": 2,
+      "max": 10,
+      "evidence": "Horizon cannot rank holders by balance; sampled 200 of 2,648,522 holders covering 0.00% of supply — concentration not fully measurable, scored conservatively"
+    },
+    {
+      "id": "liquidity",
+      "label": "Liquidity vs XLM (order book + trades)",
+      "points": 0,
+      "max": 10,
+      "evidence": "two-sided XLM book, 2,508,074.473 bid / 165,783.509 ask units in top 200 levels, last trade 2026-12-15"
+    },
+    {
+      "id": "transparency",
+      "label": "Identity transparency (home domain / stellar.toml)",
+      "points": 0,
+      "max": 10,
+      "evidence": "stellar.toml at https://circle.com/.well-known/stellar.toml lists this asset code + issuer"
+    }
+  ],
+  "summary": "The issuer can still freeze your balance.",
+  "control": {
+    "signers": 5,
+    "activeSigners": 4,
+    "totalWeight": 4,
+    "medThreshold": 2,
+    "masterWeight": 0,
+    "locked": false,
+    "multisig": true
+  },
+  "holderCount": 2648522,
+  "totalSupply": 297983828.8056321
+}
